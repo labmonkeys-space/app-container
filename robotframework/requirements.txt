@@ -37,7 +37,7 @@ robotframework==7.5.1
 robotframework-assertion-engine==5.0.1
 robotframework-browser==21.1.0
 robotframework-databaselibrary==2.5.0
-robotframework-datadriver==1.11.2
+robotframework-datadriver==1.12.0
 robotframework-datetime-tz==1.0.6
 robotframework-faker==6.0.0
 robotframework-ftplibrary==1.9
