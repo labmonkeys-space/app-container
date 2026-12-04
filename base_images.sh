@@ -2,7 +2,7 @@
 
 # Base images as dependencies
 export OS_UBUNTU="ubuntu:26.04"
-export OS_ALPINE="alpine:3.24"
+export OS_ALPINE="alpine:3.25"
 export OS_DEBIAN="debian:bookworm-20261123-slim"
 export APP_ANTORA="antora/antora:3.2.3"
 export LANG_JDK_11="quay.io/labmonkeys/openjdk:jdk-11.0.24.b186"
