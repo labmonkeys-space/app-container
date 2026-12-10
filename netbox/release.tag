@@ -1,1 +1,1 @@
-netbox:4.7.6
+netbox:4.7.7
