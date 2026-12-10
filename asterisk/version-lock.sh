@@ -16,7 +16,7 @@ export DATE
 export BASE_IMAGE_BUILD="debian:trixie-20261123-slim"
 # Distroless runtime on the same Debian release. It has rolling tags only, so
 # the digest is the pin. Renovate moves it when the tag does.
-export BASE_IMAGE="gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea"
+export BASE_IMAGE="gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd"
 # Release and SHA-256 of asterisk-<version>.tar.gz on its GitHub release page.
 # Renovate updates both lines together and needs them adjacent. The build
 # stops when they do not match.
