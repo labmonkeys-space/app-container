@@ -13,7 +13,7 @@ export VCS_REVISION
 export DATE
 # Built on Debian stable (trixie). OS_DEBIAN in base_images.sh is still on
 # bookworm.
-export BASE_IMAGE_BUILD="debian:trixie-20261123-slim"
+export BASE_IMAGE_BUILD="debian:trixie-20261218-slim"
 # Distroless runtime on the same Debian release. It has rolling tags only, so
 # the digest is the pin. Renovate moves it when the tag does.
 export BASE_IMAGE="gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd"
