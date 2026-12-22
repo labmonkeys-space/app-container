@@ -43,7 +43,7 @@ robotframework-faker==6.0.0
 robotframework-ftplibrary==1.9
 robotframework-imaplibrary2==0.4.11
 robotframework-jsonlibrary==0.5
-robotframework-pabot==5.2.2
+robotframework-pabot==5.3.0
 robotframework-pythonlibcore==4.6.0
 robotframework-requests==0.9.7
 robotframework-seleniumlibrary==6.9.0
