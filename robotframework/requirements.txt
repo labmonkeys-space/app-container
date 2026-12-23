@@ -25,7 +25,7 @@ paramiko==5.1.0
 pluggy==1.7.0
 protobuf==7.35.1
 pycparser==3.12
-Pygments==2.21.0
+Pygments==2.21.1
 PyNaCl==1.6.2
 PySocks==1.7.1
 pytest==9.2.0
