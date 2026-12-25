@@ -13,7 +13,13 @@ RUN apk add --no-cache git gcc g++ musl-dev make cmake file-dev vips-dev && \
 
 WORKDIR /usr/src/pleroma
 
-RUN echo "import Config" > config/prod.secret.exs && \
+# Pleroma locks vix 0.36.0, which does not compile against libvips 8.19.
+# Replace it with VIX_VERSION. The grep fails the build if upstream changes
+# the mix.exs line and the sed stops matching.
+RUN sed -i 's/{:vix, "~> 0.36"}/{:vix, "${VIX_VERSION}"}/' mix.exs && \
+    grep -q '{:vix, "${VIX_VERSION}"}' mix.exs && \
+    mix deps.unlock vix && \
+    echo "import Config" > config/prod.secret.exs && \
     mix local.hex --force && \
     mix local.rebar --force && \
     mix deps.get --only prod && \

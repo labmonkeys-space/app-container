@@ -16,6 +16,9 @@ export DATE
 export BASE_IMAGE_BUILD="elixir:1.20.5-otp-27-alpine"
 export BASE_IMAGE="alpine:3.25.1"
 export PLEROMA_VERSION="v2.11.1"
+# Pleroma 2.11 locks vix 0.36.0. Alpine 3.25 ships libvips 8.19, which vix
+# supports from 0.44.1 on. Drop this once Pleroma locks vix >= 0.44.1.
+export VIX_VERSION="0.46.0"
 
 # arm64 disabled: the Elixir/Erlang `mix release` hangs indefinitely under
 # QEMU emulation on amd64 runners, exceeding the 6h CI ceiling.
