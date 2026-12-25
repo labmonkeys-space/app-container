@@ -8,7 +8,9 @@ FROM "${BASE_IMAGE_BUILD}" AS build
 ENV MIX_ENV=prod
 ENV VIX_COMPILATION_MODE=PLATFORM_PROVIDED_LIBVIPS
 
-RUN apk add --no-cache git gcc g++ musl-dev make cmake file-dev vips-dev && \
+# vips-heif is needed at build time too. Vix generates its functions from the
+# operations libvips offers then, and AVIF previews need heifsave.
+RUN apk add --no-cache git gcc g++ musl-dev make cmake file-dev vips-dev vips-heif && \
     git clone -b ${PLEROMA_VERSION} --depth 1 https://git.pleroma.social/pleroma/pleroma.git /usr/src/pleroma
 
 WORKDIR /usr/src/pleroma
@@ -31,7 +33,11 @@ RUN sed -i 's/{:vix, "~> 0.36"}/{:vix, "${VIX_VERSION}"}/' mix.exs && \
 ###
 FROM "${BASE_IMAGE}"
 
-RUN apk add --no-cache exiftool ffmpeg vips libmagic ncurses postgresql-client && \
+# Pleroma passes untrusted media to libvips. Block the loaders libvips marks
+# as untrusted, as the upstream image does.
+ENV VIPS_BLOCK_UNTRUSTED=1
+
+RUN apk add --no-cache ffmpeg vips vips-heif libmagic ncurses postgresql-client && \
     addgroup -g 911 pleroma && \
     adduser -h /pleroma -s /bin/false -D -G pleroma -u 911 pleroma && \
     mkdir -p /etc/pleroma && \

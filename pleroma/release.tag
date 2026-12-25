@@ -1,1 +1,1 @@
-pleroma:2.11.1
+pleroma:2.12.0

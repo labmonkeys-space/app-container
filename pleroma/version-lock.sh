@@ -17,8 +17,8 @@ export DATE
 # Renovate moves it when the tag does.
 export BASE_IMAGE_BUILD="elixir:1.20.5-otp-27-alpine@sha256:48c95e54f16bb2e0934ab65951f2a4f1c76d65c91ac994ad288dc8c9b0e338ba"
 export BASE_IMAGE="alpine:3.25.1"
-export PLEROMA_VERSION="v2.11.1"
-# Pleroma 2.11 locks vix 0.36.0. Alpine 3.25 ships libvips 8.19, which vix
+export PLEROMA_VERSION="v2.12.0"
+# Pleroma 2.12 locks vix 0.36.0. Alpine 3.25 ships libvips 8.19, which vix
 # supports from 0.44.1 on. Drop this once Pleroma locks vix >= 0.44.1.
 export VIX_VERSION="0.46.0"
 
