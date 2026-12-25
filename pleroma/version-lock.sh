@@ -13,7 +13,9 @@ export VCS_REVISION
 export DATE
 # Pleroma 2.11 locks cowlib 2.21, which uses Erlang's `maybe` expression and
 # so needs OTP 27 to compile. LANG_ELIXIR in base_images.sh is still on OTP 26.
-export BASE_IMAGE_BUILD="elixir:1.20.5-otp-27-alpine"
+# The tag is rebuilt when its Alpine base moves, so the digest is the pin.
+# Renovate moves it when the tag does.
+export BASE_IMAGE_BUILD="elixir:1.20.5-otp-27-alpine@sha256:48c95e54f16bb2e0934ab65951f2a4f1c76d65c91ac994ad288dc8c9b0e338ba"
 export BASE_IMAGE="alpine:3.25.1"
 export PLEROMA_VERSION="v2.11.1"
 # Pleroma 2.11 locks vix 0.36.0. Alpine 3.25 ships libvips 8.19, which vix
