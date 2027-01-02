@@ -1,5 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate merges every update, majors included, once all checks are green. It merges itself (platformAutomerge off), because GitHub would wait for the required checks only. A release must be 7 days old, so a compromised one can be caught upstream; registries without release dates, such as ghcr.io, skip the wait. Security fixes known to osv.dev skip it too.",
+  "automerge": true,
+  "platformAutomerge": false,
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "osvVulnerabilityAlerts": true,
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
